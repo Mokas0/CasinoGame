@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casino Simulator Roguelite</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="casino-container">
+        <header class="casino-header">
+            <h1>🎰 Casino Simulator Roguelite 🎰</h1>
+            <div class="player-stats">
+                <div class="stat">
+                    <span class="stat-label">Points:</span>
+                    <span id="points-display">1000</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Level:</span>
+                    <span id="level-display">1</span>
+                </div>
+            </div>
+        </header>
+
+        <nav class="game-nav">
+            <button class="nav-btn active" data-game="ante-up">Ante Up!</button>
+            <button class="nav-btn" data-game="lowballing">Lowballing</button>
+            <button class="nav-btn" data-game="boss-blind">Boss Blind</button>
+            <button class="nav-btn" data-game="shop">Shop</button>
+        </nav>
+
+        <main class="game-area">
+            <!-- Ante Up! Game -->
+            <div id="ante-up" class="game-panel active">
+                <h2>Ante Up! - Blackjack Challenge</h2>
+                <div class="game-info">
+                    <p>Score points by winning hands! Use items from Lowballing to boost your score.</p>
+                    <div class="current-score">
+                        <span>Current Score: <strong id="ante-score">0</strong></span>
+                    </div>
+                </div>
+                <div class="blackjack-game">
+                    <div class="dealer-area">
+                        <h3>Dealer</h3>
+                        <div id="dealer-hand" class="hand"></div>
+                        <div class="hand-value">Value: <span id="dealer-value">0</span></div>
+                    </div>
+                    <div class="player-area">
+                        <h3>You</h3>
+                        <div id="player-hand" class="hand"></div>
+                        <div class="hand-value">Value: <span id="player-value">0</span></div>
+                        <div class="active-items">
+                            <h4>Active Items:</h4>
+                            <div id="active-items-list"></div>
+                        </div>
+                    </div>
+                    <div class="game-controls">
+                        <button id="deal-btn" class="game-btn">Deal</button>
+                        <button id="hit-btn" class="game-btn" disabled>Hit</button>
+                        <button id="stand-btn" class="game-btn" disabled>Stand</button>
+                        <button id="double-btn" class="game-btn" disabled>Double</button>
+                    </div>
+                    <div id="game-result" class="result-message"></div>
+                </div>
+            </div>
+
+            <!-- Lowballing Game -->
+            <div id="lowballing" class="game-panel">
+                <h2>Lowballing - Item Roll</h2>
+                <div class="game-info">
+                    <p>Spend points to roll for items that help you in Ante Up!</p>
+                    <p>Roll Cost: <strong>100 points</strong></p>
+                </div>
+                <div class="roll-area">
+                    <div id="roll-display" class="roll-display">
+                        <p>Click roll to get started!</p>
+                    </div>
+                    <button id="roll-btn" class="game-btn">Roll (100 points)</button>
+                </div>
+                <div class="inventory">
+                    <h3>Your Inventory</h3>
+                    <div id="inventory-list" class="inventory-grid"></div>
+                </div>
+            </div>
+
+            <!-- Boss Blind Game -->
+            <div id="boss-blind" class="game-panel">
+                <h2>Boss Blind - Challenge the Boss</h2>
+                <div class="game-info">
+                    <p>Face off against the boss in blackjack! Win big rewards!</p>
+                    <div class="boss-info">
+                        <h3 id="boss-name">Boss: The Dealer</h3>
+                        <p>Boss Level: <span id="boss-level">1</span></p>
+                        <p>Reward: <span id="boss-reward">500 points</span></p>
+                    </div>
+                </div>
+                <div class="blackjack-game">
+                    <div class="dealer-area">
+                        <h3>Boss</h3>
+                        <div id="boss-dealer-hand" class="hand"></div>
+                        <div class="hand-value">Value: <span id="boss-dealer-value">0</span></div>
+                    </div>
+                    <div class="player-area">
+                        <h3>You</h3>
+                        <div id="boss-player-hand" class="hand"></div>
+                        <div class="hand-value">Value: <span id="boss-player-value">0</span></div>
+                    </div>
+                    <div class="game-controls">
+                        <button id="boss-deal-btn" class="game-btn">Challenge Boss</button>
+                        <button id="boss-hit-btn" class="game-btn" disabled>Hit</button>
+                        <button id="boss-stand-btn" class="game-btn" disabled>Stand</button>
+                        <button id="boss-double-btn" class="game-btn" disabled>Double</button>
+                    </div>
+                    <div id="boss-result" class="result-message"></div>
+                </div>
+            </div>
+
+            <!-- Shop -->
+            <div id="shop" class="game-panel">
+                <h2>Shop</h2>
+                <div class="shop-info">
+                    <p>Coming soon: Crypto stock exchange, roulette, and more!</p>
+                </div>
+                <div class="shop-items">
+                    <div class="shop-item">
+                        <h3>Point Multiplier</h3>
+                        <p>Increases point gains by 10%</p>
+                        <p class="price">Cost: 500 points</p>
+                        <button class="buy-btn" data-item="multiplier">Buy</button>
+                    </div>
+                    <div class="shop-item">
+                        <h3>Extra Life</h3>
+                        <p>Get one extra chance in Boss Blind</p>
+                        <p class="price">Cost: 1000 points</p>
+                        <button class="buy-btn" data-item="life">Buy</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="cardSystem.js"></script>
+    <script src="gameState.js"></script>
+    <script src="anteUp.js"></script>
+    <script src="lowballing.js"></script>
+    <script src="bossBlind.js"></script>
+    <script src="shop.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
